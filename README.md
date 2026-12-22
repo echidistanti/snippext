@@ -133,7 +133,7 @@ Snippets are plain text: no bold, links or images.
 
 ## Privacy and permissions
 
-Snippext makes no network requests and collects nothing. It looks at the text just before the caret, compares it with your keywords, and forgets it.
+Snippext makes no network requests, and nothing you type or store reaches its author. It looks at the text just before the caret, compares it with your keywords, and forgets it. The details are in the [privacy policy](PRIVACY.md).
 
 | Permission | Why |
 |---|---|
