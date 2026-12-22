@@ -18,7 +18,7 @@ you type        →  you get
   <img src="screenshots/options-light.png" alt="The page with the combos: a list of keywords with their texts, in two groups, each with its own switch.">
 </picture>
 
-Snippext is the browser companion of [Mantice](https://github.com/echidistanti/mantice), a text expander for Windows. It reads and writes the same combo list, and it works wherever Chrome does. No account of its own, no server, no dependencies: plain JavaScript, with no build step.
+Snippext is the browser companion of [Mantice](https://github.com/echidistanti/mantice), a text expander for Windows. It reads and writes the same combo list, and runs in Chrome on Windows, macOS and Linux. No account of its own, no server, no dependencies: plain JavaScript, with no build step.
 
 ## Contents
 
