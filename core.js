@@ -8,7 +8,7 @@ const toItem = ({ uuid, ...fields }) => Object.fromEntries(Object.entries(fields
 function toLibrary(items) {
   const list = (prefix) =>
     Object.entries(items).flatMap(([key, item]) => (key.startsWith(prefix) ? [{ ...item, uuid: key.slice(2) }] : []));
-  return { combos: list('c:'), groups: list('g:'), excludedSites: items.excludedSites ?? [] };
+  return { combos: list('c:'), groups: list('g:'), excludedSites: items.excludedSites ?? [], waitForSpace: items.waitForSpace ?? false };
 }
 
 const loadLibrary = async () => toLibrary(await chrome.storage.sync.get(null));

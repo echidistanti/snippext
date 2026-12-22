@@ -22,13 +22,16 @@ async function check(event) {
   state ??= loadState();
   await new Promise((resolve) => setTimeout(resolve)); // the character is not in the page yet
   const { library, active } = await state;
-  if (!active) return;
+  if (!active || (library.waitForSpace && event.data !== ' ')) return;
   const caret = FIELD_TYPES.includes(target.type) ? fieldCaret(target) : target.isContentEditable && editorCaret(target, library);
-  const combo = caret && findCombo(library, caret.typed);
+  if (!caret) return;
+  // the space goes away with the keyword (an email field already hides it; editors often write it as a no-break space)
+  const typed = library.waitForSpace ? caret.typed.replace(/[ \u00A0]$/, '') : caret.typed;
+  const combo = findCombo(library, typed);
   if (!combo) return;
   const env = { combos: library.combos, ask, clipboard: clipboardText, now: new Date(), answers: new Map() };
   try {
-    await caret.replace(combo.keyword.length, expandCombo(combo, env));
+    await caret.replace(combo.keyword.length + caret.typed.length - typed.length, expandCombo(combo, env));
   } catch (e) {
     if (e !== CANCELLED) throw e;
   }
@@ -89,8 +92,9 @@ function editorCaret(editor, library) {
     offset = node.length;
   }
 
-  // the text of the line can be split into many nodes: go back until there is enough of it for the longest keyword
-  const enough = 1 + Math.max(0, ...library.combos.map((c) => c.keyword.length));
+  // the text of the line can be split into many nodes: go back until there is enough of it for the longest keyword,
+  // the character before it and the space after it
+  const enough = 2 + Math.max(0, ...library.combos.map((c) => c.keyword.length));
   const block = blockOf(node);
   const walker = document.createTreeWalker(editor.getRootNode(), NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
   walker.currentNode = node;

@@ -35,7 +35,7 @@ Snippext is the browser companion of [Mantice](https://github.com/echidistanti/m
 
 ## Features
 
-- **Combos**: a keyword and the text it stands for. The text appears as soon as the keyword is complete, with no key to press.
+- **Combos**: a keyword and the text it stands for. The text appears as soon as the keyword is complete or, if you prefer, when you type a space after it.
 - **Whole words or anywhere**, and **case sensitive or not**, for each combo. When several keywords match, the longest wins.
 - **[Variables](#variables)** for dates, the clipboard, a value to ask for, other combos, and the position of the caret.
 - **Groups**, with a switch for each group and each combo.
@@ -64,6 +64,8 @@ Repeat this on each computer. The extension has the same ID everywhere, so Chrom
 3. Type the keyword in any page.
 
 **Choose keywords you would never type by accident.** A combo expands the moment its keyword is complete: `sig` would also expand while you are writing *signature*. A symbol in front solves it: `;sig`, `@@`. For the same reason a keyword must not begin with another one: with `;m` in the list, `;mc` can never be reached.
+
+**Or wait for a space.** With *Wait for a space after the keyword* on, in the page with the combos, nothing happens until you type a space, which goes away with the keyword. Then `sig` leaves *signature* alone, and `;m` and `;mc` can live together. The choice is synced, and holds for all the combos.
 
 **If you use Mantice too**, add `chrome.exe` to its excluded applications, otherwise both programs expand the same keyword.
 

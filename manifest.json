@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Snippext",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A text expander: type a short keyword and it turns into the text you stored for it.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsVIT82N8KKHBzU95Mw8Wi5OTxSNqAmvGR5mUlzhKKsC49mRY1pPHlcSWLpfI6ECylfC4UFLXnA6Dip38s0JsXHPV/9Q1w8AfNB7fwCuzFhZs5zsowmTTlEn4Bw4VvOzUHhWwFOYtBt3tC8FVn+KM+8M9SqZmaH0RG3WhXTlZH03UFXgqQ0AP642CzeeJV9FikGoEQuR2HLd0miQoCh0rBd9uknGGzfOhYOIsFgtBauhsSffqYGNWkidkBS6mNNPUMho09MV90uFjMdWB+j47MOFnt0dKfZxMpZoskUIWD9olZf4Dba8M3Y+nIgdKnoLjhG2A7vGw32mbGtNcQBWbhwIDAQAB",
   "minimum_chrome_version": "126",

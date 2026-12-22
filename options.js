@@ -53,6 +53,7 @@ async function render() {
     ...(combos.length ? [] : [h('p', { className: 'empty' }, 'No combos yet. Create one, or import the list you use in Mantice or Beeftext.')]),
   );
   if (focused) $(focused)?.focus();
+  $('wait-for-space').checked = library.waitForSpace;
   if (document.activeElement !== $('excluded')) $('excluded').value = library.excludedSites.join('\n');
 }
 
@@ -186,6 +187,8 @@ $('excluded').onchange = (e) => {
   const sites = e.target.value.split('\n').map((line) => line.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/[/:?#].*$/, '').replace(/^www\./, ''));
   save(sync.set({ excludedSites: [...new Set(sites.filter(Boolean))] }));
 };
+
+$('wait-for-space').onchange = (e) => save(sync.set({ waitForSpace: e.target.checked }));
 
 sync.onChanged.addListener(render);
 render();
