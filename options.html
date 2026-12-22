@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Snippext</title>
+    <link rel="icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="options">
+    <header>
+      <img src="icons/icon.svg" alt="" width="40" height="40" />
+      <h1>Snippext</h1>
+      <p id="usage"></p>
+    </header>
+
+    <div class="toolbar">
+      <button id="new-combo" class="primary"><i class="icon plus"></i>New combo</button>
+      <button id="new-group"><i class="icon folder-plus"></i>New group</button>
+      <span class="spacer"></span>
+      <button id="import">Import…</button>
+      <button id="export">Export</button>
+      <input id="file" type="file" accept=".json,application/json" hidden />
+    </div>
+    <p id="status" role="status"></p>
+
+    <main id="library"></main>
+
+    <section>
+      <h2><label for="excluded">Excluded sites</label></h2>
+      <p>One per line. Subdomains are excluded too. Password fields are always left alone.</p>
+      <textarea id="excluded" rows="4" spellcheck="false" placeholder="example.com"></textarea>
+    </section>
+
+    <section>
+      <h2>Variables</h2>
+      <table>
+        <tr><td><code>#{cursor}</code></td><td>Where the caret ends up.</td></tr>
+        <tr><td><code>#{clipboard}</code></td><td>The text you copied last.</td></tr>
+        <tr><td><code>#{input:Name}</code></td><td>Asks you for a value, once per description.</td></tr>
+        <tr><td><code>#{date}</code> <code>#{time}</code> <code>#{dateTime}</code></td><td>Now, in the format of your language.</td></tr>
+        <tr><td><code>#{dateTime:yyyy-MM-dd HH:mm}</code></td><td>Now, in your own format.</td></tr>
+        <tr><td><code>#{dateTime:+1d-2h:dddd d MMMM}</code></td><td>A shifted date. Units: <code>y M w d h m s z</code></td></tr>
+        <tr><td><code>#{combo:sig}</code></td><td>The text of another combo. Also <code>upper</code>, <code>lower</code> and <code>trim</code>.</td></tr>
+      </table>
+    </section>
+
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form method="dialog">
+        <h2 id="editor-title"></h2>
+        <label>Keyword <input name="keyword" required autocomplete="off" spellcheck="false" /></label>
+        <p id="duplicate" class="hint" hidden>Another combo has this keyword: one of the two will be picked at random.</p>
+        <label>Text <textarea name="snippet" rows="8" required></textarea></label>
+        <div class="columns">
+          <label>Name <input name="name" autocomplete="off" placeholder="Optional" /></label>
+          <label>Group <select name="group"></select></label>
+        </div>
+        <label class="check"><input type="checkbox" name="loose" /> Expand inside words too</label>
+        <label class="check"><input type="checkbox" name="ignoreCase" /> Ignore upper and lower case</label>
+        <p id="editor-error" class="error" role="alert"></p>
+        <div class="toolbar">
+          <button type="button" id="delete" class="danger">Delete</button>
+          <span class="spacer"></span>
+          <button type="button" id="cancel">Cancel</button>
+          <button class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="core.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

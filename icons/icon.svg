@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- A short keyword (yellow) that runs on into a long text: together, an S. On a 16 px grid, crisp at 16, 32 and 48. -->
+  <rect width="16" height="16" rx="3.75" fill="#3155cc"/>
+  <path d="M6 4H5a2 2 0 0 0 0 4h6a2 2 0 0 1 0 4H4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10 4h2" stroke="#ffd87a" stroke-width="2" stroke-linecap="round"/>
+</svg>
