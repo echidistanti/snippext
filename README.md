@@ -48,7 +48,7 @@ Snippext is the browser companion of [Mantice](https://github.com/echidistanti/m
 
 Snippext is not in the Chrome Web Store: you load it from a folder. It needs Chrome 126 or later.
 
-1. Clone this repository, or choose *Code → Download ZIP* above and extract it into a folder you will not move: Chrome reads the extension from there.
+1. Download the zip of the [latest release](https://github.com/echidistanti/snippext/releases/latest) and extract it into a folder you will not move: Chrome reads the extension from there. If you prefer Git, clone this repository instead.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder that contains `manifest.json`.
 4. Reload the tabs that were already open.
